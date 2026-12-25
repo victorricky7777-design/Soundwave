@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "SOUNDWAVE",
+    "slug": "soundwave",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#090817"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.soundwave.music"
+    },
+    "android": {
+      "package": "com.soundwave.music",
+      "adaptiveIcon": {
+        "backgroundColor": "#090817"
+      }
+    }
+  }
+}
