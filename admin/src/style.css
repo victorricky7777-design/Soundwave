@@ -40,3 +40,10 @@ header p,.panelhead p{color:#aaa5c5;margin:0;font-size:13px}.headright{display:f
 .empty{padding:35px 10px;text-align:center;color:#aaa5c5;font-size:13px}.foot{margin-top:22px;color:#706b89;font-size:11px}
 @media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;padding:18px}nav{display:flex;overflow-x:auto;margin-top:18px;padding-bottom:4px}nav div{white-space:nowrap;flex:none}.out{margin-top:14px;width:max-content}header{align-items:flex-start;flex-direction:column}}
 @media(max-width:450px){.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.card strong{font-size:26px}.main{padding:24px 14px}.panel{padding:16px}.chart{gap:5px;height:165px}form{flex-direction:column}form input,form button{width:100%!important}}
+@media(max-width:850px){
+ nav{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible!important}
+ nav div{white-space:normal!important;padding:11px 10px;font-size:12px}
+ .out{width:100%;justify-content:center}
+ aside{padding-bottom:14px}
+}
+@media(max-width:380px){nav{grid-template-columns:1fr}}
