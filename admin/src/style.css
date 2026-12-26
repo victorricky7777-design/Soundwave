@@ -47,3 +47,19 @@ header p,.panelhead p{color:#aaa5c5;margin:0;font-size:13px}.headright{display:f
  aside{padding-bottom:14px}
 }
 @media(max-width:380px){nav{grid-template-columns:1fr}}
+/* Reports, Group Chat, Settings */
+select{font:inherit}
+.chatbox{height:58vh;overflow-y:auto;padding:18px 12px;border-radius:16px;margin-top:16px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 35%),#0b141a}
+.bubble{align-self:flex-start;max-width:82%;background:#1f2c34;color:#fff;padding:9px 12px;border-radius:4px 14px 14px 14px;box-shadow:0 2px 8px #0008}
+.bubble.mine{align-self:flex-end;background:linear-gradient(135deg,#005c4b,#7c3aed);border-radius:14px 4px 14px 14px}
+.bubble p{margin:4px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.bubble small{display:block;color:#aebac1;font-size:10px;text-align:right}
+.bubble small:first-child{text-align:left;color:#20d5ec;font-weight:800}
+.bubble audio{width:230px;max-width:100%;height:38px;margin:5px 0}
+.bubble button{background:transparent;border:0;color:#ff9eaa;cursor:pointer;padding:2px}
+.chatbar{display:flex!important;flex-direction:row!important;gap:8px;align-items:center;margin-top:12px}
+.chatbar input{flex:1;min-width:0;width:auto!important;padding:14px 16px;border:0;border-radius:28px;background:#1f2c34;color:#fff;outline:none}
+.chatbar button{flex:none;width:48px!important;height:48px;border:0;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center;cursor:pointer}
+.chatbar button:last-child{background:linear-gradient(135deg,#7c3aed,#20d5ec)}
+.event button{margin-left:6px}
+@media(max-width:450px){.bubble{max-width:90%}.chatbox{height:55vh;padding:14px 8px}.event{flex-wrap:wrap}}
