@@ -21,9 +21,10 @@ function App(){
  const[session,setSession]=useState(null),[role,setRole]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState('overview');
  const[stats,setStats]=useState({users:0,artists:0,tracks:0,feedback:0,payments:0});
  const[artists,setArtists]=useState([]),[tracks,setTracks]=useState([]),[payments,setPayments]=useState([]),[revenue,setRevenue]=useState([]),[activity,setActivity]=useState([]),[feedback,setFeedback]=useState([]),[board,setBoard]=useState([]),[boardEmail,setBoardEmail]=useState('');
- useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));
-  const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,[STRIPPED]
-  return()=>subscription.unsubscribe()},[]);
+ useEffect(()=>{if(!supabase)return;
+supabase.auth.getSession().then(({data})=>setSession(data.session));
+const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));
+return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(session)supabase.from('profiles').select('role').eq('id',session.user.id).single().then(({data})=>setRole(data?.role||'listener'))},[session]);
  async function signIn(e){e.preventDefault();setBusy(true);setError('');const{error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(error.message);setBusy(false)}
  async function refresh(){
