@@ -90,4 +90,37 @@ function App(){
  {(tab==='artists'||tab==='verification')&&<List title={tab==='artists'?'Artists':'Artist verification'} sub="Award the blue tick. Verified by SOUNDWAVE." empty="No artists yet.">
   {artists.map(a=><div className="event" key={a.id}><span className="dot"/><div style={{flex:1}}><b>{a.artist_name}{(a.is_verified||a.verification_status==='approved')&&<Tick/>}</b><p>{a.bio||'No bio'} · Owner: {a.owner_username||'unknown'}{a.referred_by_username?` · Referred by ${a.referred_by_username}`:''}</p><small>{a.verification_status||'not_submitted'} · {new Date(a.created_at).toLocaleString()}</small></div>{!(a.is_verified||a.verification_status==='approved')&&<button onClick={()=>verifyArtist(a)}>Verify ✔</button>}</div>)}</List>}
  {tab==='music'&&<List title="Music releases" sub="Latest tracks." empty="No tracks yet.">{tracks.map(t=><div className="event" key={t.id}><span className="dot"/><div><b>{t.title}</b><p>{t.genre||'No genre'} · {t.release_status}</p><small>{new Date(t.created_at).toLocaleString()}</small></div></div>)}</List>}
- {tab==='payments'&&role==='founder'&&<List title="Payments from users" sub="Founder only." empty="No payments yet.">{payments.map(p=><div className="event" key={p.id}><span className="dot"/><div><b>{p.currency} {p.amount} · {p.status}</b><p>{p.username||'unknown user'} · {p.provider||'no provider'} · {p.purpose||''}</p><small>{p.provider_ref||''} {new Date(p.created_at).toLocaleString()}</small></div></div>)
+{tab==='payments'&&role==='founder'&&<List title="Payments from users" sub="Founder only." empty="No payments yet.">{payments.map(p=><div className="event" key={p.id}><span className="dot"/><div><b>{p.currency} {p.amount} · {p.status}</b><p>{p.username||'unknown user'} · {p.provider||'no provider'} · {p.purpose||''}</p><small>{p.provider_ref||''} {new Date(p.created_at).toLocaleString()}</small></div></div>)}</List>}
+{tab==='revenue'&&role==='founder'&&<><Chart activity={activity}/><List title="Revenue analytics" sub="Founder only." empty="No revenue yet.">{revenue.map((r,i)=><div className="event" key={i}><span className="dot"/><div><b>{r.currency} {r.total_amount}</b><p>{r.provider||'unknown'} · {r.status} · {r.transactions} transactions</p></div></div>)}</List></>}
+{tab==='board'&&<article className="panel"><div className="panelhead"><div><h2>Board members</h2><p>Only Founder adds members. Email OR phone + username.</p></div></div>
+{board.map(m=><div className="event" key={m.id}><span className="dot"/><div style={{flex:1}}><b>{m.username||m.email}</b><p>{m.email} · {m.role}</p></div>{role==='founder'&&m.role==='admin'&&<button onClick={()=>changeRole(m.email,'listener')}>Revoke</button>}</div>)}
+{role==='founder'&&<form onSubmit={addMember} style={{display:'flex',gap:10,marginTop:18,flexWrap:'wrap'}}>
+<input style={input} placeholder="Email (option 1)" value={member.email} onChange={e=>setMember({...member,email:e.target.value})}/>
+<input style={input} placeholder="Phone (option 2)" value={member.phone} onChange={e=>setMember({...member,phone:e.target.value})}/>
+<input style={input} placeholder="Username" value={member.username} onChange={e=>setMember({...member,username:e.target.value})}/>
+<button style={btn}>Add board member 💥</button></form>}
+<p style={{color:'#aaa5c5',fontSize:12}}>You initiate it. They sign in with username + temporary PIN, then change PIN.</p></article>}
+{tab==='reports'&&<List title="Reports" sub="Visible to all panel members." empty="No reports yet.">
+{reports.map(r=><div className="event" key={r.id}><span className="dot"/><div style={{flex:1}}><b>{r.target_type||'Report'}: {r.reason||r.title||'Reported content'}</b><p>{r.details||r.message||''} · Reported by {r.reporter_name||r.reporter_id||'user'} · {r.status||'pending'}</p><small>{new Date(r.created_at).toLocaleString()}</small></div>
+<button onClick={()=>reportAction(r,'removed')}>Remove</button><button onClick={()=>reportAction(r,'dismissed')}>Dismiss</button><button onClick={()=>reportAction(r,'banned')}>Ban</button></div>)}</List>}
+  {tab==='chat'&&<article className="panel"><div className="panelhead"><div><h2>Board Group Chat 💬</h2><p>Panel members only. Text + voice notes.</p></div></div>
+<div className="chatbox">{messages.length?messages.map(m=><div key={m.id} className={m.sender_id===session.user.id?'bubble mine':'bubble'}>
+<small>{m.sender_name||'Board member'}</small>{m.message&&<p>{m.message}</p>}{(m.audioUrl||m.audio_url)&&<audio controls src={m.audioUrl||m.audio_url}/>}
+<small>{new Date(m.created_at).toLocaleTimeString()} {m.sender_id===session.user.id?'✓✓':''}</small>
+{role==='founder'&&<button onClick={()=>setMessages(x=>x.filter(y=>y.id!==m.id))}><Trash2 size={14}/></button>}</div>):<div className="empty">No messages yet. Start the group chat Bro 💬</div>}</div>
+<form onSubmit={sendMessage} className="chatbar"><input value={chatText} onChange={e=>setChatText(e.target.value)} placeholder="Message board group..."/>
+<button type="button" onClick={toggleVoice}>{recording?<Square size={18}/>:<Mic size={18}/>}</button><button style={btn}><Send size={18}/></button></form>
+{recording&&<p>🔴 Recording voice note... tap square to send</p>}</article>}
+{tab==='feedback'&&<List title="Feedback" sub="User feedback and support." empty="No feedback yet.">{feedback.map(f=><div className="event" key={f.id}><span className="dot"/><div><b>{f.subject}</b><p>{f.category} · {f.status} · {f.message||''}</p><small>{new Date(f.created_at).toLocaleString()}</small></div></div>)}</List>}
+{tab==='activity'&&<><Chart activity={activity}/><List title="Activity" sub="Full platform activity feed." empty="No activity yet.">{activity.map((ev,i)=><div className="event" key={i}><span className="dot"/><div><b>{ev.type}: {ev.title||'Untitled'}</b><small>{new Date(ev.created_at).toLocaleString()}</small></div></div>)}</List></>}
+{tab==='settings'&&role==='founder'&&<article className="panel"><div className="panelhead"><div><h2>Settings 🔒</h2><p>Founder only.</p></div></div>
+<div style={{display:'grid',gap:14}}>
+<label>App name<input style={{...input,width:'100%',marginTop:6}} value={settings.appName} onChange={e=>setSettings({...settings,appName:e.target.value})}/></label>
+<label>Season Mode / festive logo<select style={{...input,width:'100%',marginTop:6}} value={settings.season} onChange={e=>setSettings({...settings,season:e.target.value})}>
+<option value="normal">Normal</option><option value="christmas">Christmas 🎄</option><option value="newyear">New Year 🎆</option><option value="easter">Easter 🐣</option><option value="independence">Independence 🇺🇬</option></select></label>
+{[['uploads','Music uploads'],['verification','Verification'],['maintenance','Maintenance mode']].map(([k,label])=><label key={k} style={{display:'flex',justifyContent:'space-between'}}>{label}<input type="checkbox" checked={settings[k]} onChange={e=>setSettings({...settings,[k]:e.target.checked})}/></label>)}
+<button style={btn} onClick={()=>alert('Settings saved ✅')}>Save settings</button>
+</div></article>}
+<p className="foot">SOUNDWAVE · Board operations · Keep this portal private.</p>
+</section></main>}
+createRoot(document.getElementById('root')).render(<App/>);
