@@ -45,6 +45,8 @@ function App(){
   setArtists(a.data||[]);setTracks(t.data||[]);setPayments(p.data||[]);setRevenue(r.data||[]);setActivity(act.data||[]);setFeedback(f.data||[]);setBoard(b.data||[]);setReports(rep.data||[]);
   if(msg.data?.length)setMessages(msg.data)}
  useEffect(()=>{if(session&&['founder','admin'].includes(role))refresh()},[session,role]);
+ useEffect(()=>{if(!supabase)return;supabase.from('app_settings').select('*').eq('id',1).single().then(({data})=>{if(data)setSettings({appName:data.app_name,season:data.season,uploads:data.uploads,verification:data.verification,maintenance:data.maintenance})})},[]);
+async function saveSettings(){const{error}=await supabase.from('app_settings').update({app_name:settings.appName,season:settings.season,uploads:settings.uploads,verification:settings.verification,maintenance:settings.maintenance,updated_at:new Date().toISOString()}).eq('id',1);alert(error?error.message:'Saved to main app 🌊')}
  async function verifyArtist(a){const comment=prompt('Verification comment','Verified by SOUNDWAVE');if(comment===null)return;
   const{error}=await supabase.from('artists').update({is_verified:true,verification_status:'approved',verification_badge:'blue',verified_at:new Date().toISOString(),verified_by:session.user.id,verification_comment:comment}).eq('id',a.id);
   if(error)return alert(error.message);
@@ -119,7 +121,7 @@ function App(){
 <label>Season Mode / festive logo<select style={{...input,width:'100%',marginTop:6}} value={settings.season} onChange={e=>setSettings({...settings,season:e.target.value})}>
 <option value="normal">Normal</option><option value="christmas">Christmas 🎄</option><option value="newyear">New Year 🎆</option><option value="easter">Easter 🐣</option><option value="independence">Independence 🇺🇬</option></select></label>
 {[['uploads','Music uploads'],['verification','Verification'],['maintenance','Maintenance mode']].map(([k,label])=><label key={k} style={{display:'flex',justifyContent:'space-between'}}>{label}<input type="checkbox" checked={settings[k]} onChange={e=>setSettings({...settings,[k]:e.target.checked})}/></label>)}
-<button style={btn} onClick={()=>alert('Settings saved ✅')}>Save settings</button>
+<button style={btn} onClick={saveSettings}>Save settings</button>
 </div></article>}
 <p className="foot">SOUNDWAVE · Board operations · Keep this portal private.</p>
 </section></main>}
